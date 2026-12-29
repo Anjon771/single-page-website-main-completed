@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hallo_een | Halloween shop</title>
@@ -17,8 +18,8 @@
   <button id="open" type="button"></button>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap">
-  <h1>The spooky shop is open</h1>
+<section class="hero"><div class="moon" aria-hidden="true"></div><div class="wrap">
+  <h1><span><i>The spooky</i></span> <span><i>shop is open</i></span></h1>
   <p class="count"><strong id="days"></strong> <span id="dayw"></span></p>
   <a class="btn" href="#shop">Fill your bag</a>
 </div>
@@ -26,6 +27,8 @@
   <img class="house" src="img/house.webp" alt="A crooked haunted house with lit windows and bats" width="900" height="900">
 </section>
 <section class="shop" id="shop"><div class="wrap"><h2>Sweets and scares</h2><div id="filter" role="group" aria-label="Filter the shop"></div><ul id="list"></ul></div></section>
+<section class="torch" id="torch"><div class="room" id="room"><img src="img/grave.webp" alt="" style="left:14%;top:58%;width:clamp(90px,20vw,260px)"><img src="img/boo.webp" alt="" style="left:34%;top:24%;width:clamp(90px,15vw,195px)"><img src="img/ball.webp" alt="" style="left:57%;top:60%;width:clamp(90px,17vw,221px)"><img src="img/scarecrow.webp" alt="" style="left:76%;top:17%;width:clamp(90px,18vw,234px)"><img src="img/candles.webp" alt="" style="left:82%;top:66%;width:clamp(90px,16vw,208px)"><img src="img/broom.webp" alt="" style="left:40%;top:70%;width:clamp(90px,14vw,182px)"><img src="img/hat.webp" alt="" style="left:5%;top:28%;width:clamp(90px,15vw,195px)"><div class="black"></div></div>
+  <div class="wrap"><h2>Who left the lights off?</h2><p>Move your torch around the attic.</p></div></section>
 <section class="trick" id="trick"><div class="wrap two">
   <button id="knock" type="button" aria-label="Knock and see what you get"><img id="door" src="img/pumpkins.webp" alt="" width="600" height="600"></button>
   <div><h2>Trick or treat?</h2><p>Tap the pumpkins and see what you get.</p><p id="fate" role="status"></p></div>
@@ -46,5 +49,6 @@
 <script src="data.js"></script>
 <script src="shop.js"></script>
 <script src="script.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

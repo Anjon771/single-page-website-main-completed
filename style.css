@@ -56,3 +56,30 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 .story p{margin-top:16px;max-width:52ch;font-size:1.12rem}.story img{width:min(330px,80%);margin:auto}
 footer{background:#1b0a31;padding:56px 0}.foot{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:end}.foot h2{font-size:2.4rem}
 @media(max-width:760px){.two{grid-template-columns:1fr}.hero{align-items:flex-start;padding-top:32px;min-height:740px;background:radial-gradient(circle at 60% 66%,#ffe9a8 0 24%,#8a4fc4 24.4%,#4a2180 60%,#2a1248)}.house{width:86%;right:7%;bottom:-3%}.g1{width:90px;right:auto;left:4%;bottom:30%}.g2{width:70px;top:auto;bottom:44%}}
+
+/* Movement */
+:root{--ease:cubic-bezier(.2,.9,.2,1)}
+.btn{transition:transform .25s var(--ease),background .2s}.btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.95)}
+.fly{position:fixed;z-index:20;pointer-events:none;object-fit:contain;margin:0}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+@keyframes bump{40%{transform:scale(1.18)}}.bump{animation:bump .4s}
+@keyframes up{from{transform:translateY(110%)}}@keyframes fade{from{opacity:0}}
+.hero h1 span{display:block;overflow:hidden;padding:.06em .1em .14em 0;margin:-.06em 0 -.14em}.hero h1 i{display:block;font-style:normal}
+@media(prefers-reduced-motion:no-preference){
+.js .rise{opacity:0;transform:translateY(48px);transition:opacity .7s,transform .9s var(--ease);transition-delay:calc(var(--n,0)*80ms)}.js .rise.in{opacity:1;transform:none}
+.js .hero h1 i{animation:up .9s var(--ease) both}.js .hero h1 span:nth-child(2) i{animation-delay:.12s}.js .hero h1 span:nth-child(3) i{animation-delay:.24s}
+}
+.hero{background:linear-gradient(#5b2a96,#2a1248 80%)}.moon{position:absolute;width:min(330px,42vw);aspect-ratio:1;border-radius:50%;background:#ffe9a8;box-shadow:0 0 90px 30px #ffe9a855;right:max(12%,calc((100% - 1240px)/2 + 150px));top:12%;translate:calc(var(--mx,0)*-24px) calc(var(--my,0)*-16px)}
+.house{translate:calc(var(--mx,0)*20px) 0}.g{translate:calc(var(--mx,0)*70px) calc(var(--my,0)*50px)}
+.bat{position:absolute;z-index:2;width:46px;height:20px;background:#1b0a31;clip-path:polygon(0 40%,22% 0,38% 30%,46% 12%,50% 25%,54% 12%,62% 30%,78% 0,100% 40%,78% 45%,66% 80%,50% 62%,34% 80%,22% 45%);left:-60px;top:var(--t)}
+.torch{padding:0;height:min(760px,92vh);background:#0c0416;overflow:hidden;touch-action:pan-y}
+.room{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#7a4bb5,#3d1d66)}.room img{position:absolute}
+.black{position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,55%),#0c041600 0 90px,#0c0416f7 min(270px,42vw))}
+.torch .wrap{position:relative;padding-top:clamp(48px,8vh,90px);pointer-events:none}.torch p{font-size:1.25rem;margin-top:8px}
+@keyframes rise1{from{transform:translateY(80vh)}}@keyframes rise2{from{transform:translateY(105%)}}@keyframes flyby{to{transform:translate(118vw,-16vh)}}@keyframes flap{to{scale:1 .45}}
+@keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:no-preference){.js .moon{animation:rise1 1.5s var(--ease) both}.js .house{animation:rise2 1.2s .35s var(--ease) both}
+.js .count,.js .hero .btn{animation:fade .8s .9s backwards}.js .bat{animation:flyby var(--s) var(--w) linear infinite,flap .16s linear infinite alternate}
+#knock:hover img{animation:shake .4s 2}}
+@media(prefers-reduced-motion:reduce){.bat{display:none}}
+@media(max-width:760px){.moon{right:18%;top:auto;bottom:34%;width:58vw}.hero{background:linear-gradient(#5b2a96,#2a1248 80%)}}
